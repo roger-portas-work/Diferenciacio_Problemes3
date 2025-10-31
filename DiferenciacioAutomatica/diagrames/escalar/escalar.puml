@@ -1,0 +1,86 @@
+@startuml
+
+skinparam classAttributeIconSize 0
+
+interface Function {
+    +evaluate(DualNumber dn): DualNumber
+}
+
+
+class DualNumber {
+    +double u
+    +double uprime
+    +DualNumber(double u, double uprime)
+}
+
+
+abstract class BinaryOperator implements Function {
+    #Function left
+    #Function right
+    +BinaryOperator(Function left, Function right)
+    +evaluate(DualNumber dn): DualNumber
+}
+
+
+class Add extends BinaryOperator {
+    +Add(Function left, Function right)
+    +evaluate(DualNumber dn): DualNumber
+}
+
+class Sub extends BinaryOperator {
+    +Sub(Function left, Function right)
+    +evaluate(DualNumber dn): DualNumber
+}
+
+class Multiply extends BinaryOperator {
+    +Multiply(Function left, Function right)
+    +evaluate(DualNumber dn): DualNumber
+}
+
+class Divide extends BinaryOperator {
+    +Divide(Function left, Function right)
+    +evaluate(DualNumber dn): DualNumber
+}
+
+
+class Constant implements Function {
+    -double value
+    +Constant(double value)
+    +evaluate(DualNumber dn): DualNumber
+}
+
+class Cos implements Function {
+    -Function func
+    +Cos(Function func)
+    +evaluate(DualNumber dn): DualNumber
+}
+
+class Sin implements Function {
+    -Function func
+    +Sin(Function func)
+    +evaluate(DualNumber dn): DualNumber
+}
+
+class Square implements Function {
+    -Function func
+    +Square(Function func)
+    +evaluate(DualNumber dn): DualNumber
+}
+
+class X implements Function {
+    +X()
+    +evaluate(DualNumber dn): DualNumber
+}
+
+
+class NumericalDifferentiation {
+    +finiteDifference(Function func, double x, double epsilon): double
+}
+
+class GradientDescentAscent {
+    +gradientDescent(Function func), double startPoint, double learningRate, int maxIterations)
+    +gradientAscent(Function func), double startPoint, double learningRate, int maxIterations)
+}
+
+BinaryOperator *--> Function
+@enduml

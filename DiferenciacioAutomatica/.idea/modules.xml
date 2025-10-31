@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/.idea/DiferenciacioAutomatica.iml" filepath="$PROJECT_DIR$/.idea/DiferenciacioAutomatica.iml" />
+      <module fileurl="file://$PROJECT_DIR$/codigo/version_escalar/version_escalar.iml" filepath="$PROJECT_DIR$/codigo/version_escalar/version_escalar.iml" />
+      <module fileurl="file://$PROJECT_DIR$/codigo/version_vectorial/version_vectorial.iml" filepath="$PROJECT_DIR$/codigo/version_vectorial/version_vectorial.iml" />
+    </modules>
+  </component>
+</project>
